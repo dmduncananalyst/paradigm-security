@@ -27,7 +27,7 @@
 body[data-page='blog.html'] .journal-previews{align-items:stretch;grid-auto-rows:1fr}
 body[data-page='blog.html'] .journal-preview{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;min-height:390px;height:100%;background:#171725}
 body[data-page='blog.html'] .journal-preview>img{position:absolute;inset:0;width:100%;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important}
-body[data-page='blog.html'] .journal-preview-caption{position:relative;inset:auto;display:grid;grid-template-rows:auto 1fr auto;align-self:stretch;padding:180px 25px 22px;background:linear-gradient(0deg,#100f24f5 0%,#100f24b8 60%,#100f2400 100%)}
+body[data-page='blog.html'] .journal-preview-caption{position:relative;inset:auto;display:grid;grid-template-rows:auto 1fr auto;align-self:stretch;padding:180px 25px 22px;background:linear-gradient(0deg,#100f24e6 0%,#100f24a8 60%,#100f2400 100%)}
 body[data-page='blog.html'] .journal-preview .journal-category{display:block;align-self:start}
 body[data-page='blog.html'] .journal-preview h2{align-self:start;overflow-wrap:break-word}
 body[data-page='blog.html'] .journal-read{align-self:end}
