@@ -2,7 +2,11 @@ $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
 $utf8=New-Object Text.UTF8Encoding $false
 $index=Get-Content "$PSScriptRoot/visual-audit-index.json" -Raw|ConvertFrom-Json
-function OldPhoto($i){$index[$i].Substring($root.Length+1).Replace('\','/')}
+function OldPhoto($i) {
+ $path=$index[$i]
+ if ([IO.Path]::IsPathRooted($path)) {$path=$path.Substring($root.Length+1)}
+ $path.Replace('\','/')
+}
 function NewPhoto($key){'assets/approved-generated/feedback-'+$key+'.jpg'}
 $mapping=@{}
 foreach($pair in @(@(1,'asset-wide'),@(46,'apartment-watch'),@(47,'bank-watch'),@(49,'construction-watch'),@(50,'event-gala'),@(51,'film-perimeter'),@(53,'estate-watch'),@(54,'school-gate'),@(58,'unarmed-entry'),@(56,'loss-prevention'),@(72,'retail-workers'),@(39,'retail-parking'),@(26,'event-planning'),@(28,'film-access'),@(83,'seasonal-retail'),@(82,'unarmed-entry'),@(78,'unarmed-entry'))){$mapping[(OldPhoto $pair[0])]=NewPhoto $pair[1]}

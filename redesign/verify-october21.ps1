@@ -16,7 +16,7 @@ for($i=0;$i -lt $articles.Count;$i++){
  $title=Plain ([regex]::Match($html,'<title>(.*?)</title>').Groups[1].Value)
  $meta=[Net.WebUtility]::HtmlDecode([regex]::Match($html,"<meta name='description' content='([^']*)'>").Groups[1].Value)
  $card=[regex]::Match($archive,"(?is)<a class='journal-preview' href='"+[regex]::Escape($article.path)+"'>.*?</a>").Value
- $source=Join-Path 'C:/Users/Owner/OneDrive/Desktop' ([IO.Path]::GetFileName($article.photo))
+ $source=Join-Path (Join-Path $env:USERPROFILE 'OneDrive/Desktop') ([IO.Path]::GetFileName($article.photo))
  $schema=[regex]::Match($html,"(?is)<script type='application/ld\+json'>(.*?)</script>").Groups[1].Value|ConvertFrom-Json
  $tests=@{
   completePdfProse=((Plain $original) -ceq (Plain $actual));paragraphs=([regex]::Matches($sections,'<p>').Count -eq 10)

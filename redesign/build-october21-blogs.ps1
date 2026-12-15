@@ -35,7 +35,7 @@ foreach($spec in $specs){
   }
  }
  if($sections.Count -ne 6 -or $sections[-1].sources.Count -lt 2){throw "Incomplete PDF extraction for $title"}
- $source=Join-Path 'C:/Users/Owner/OneDrive/Desktop' $spec.photo
+ $source=Join-Path (Join-Path $env:USERPROFILE 'OneDrive/Desktop') $spec.photo
  $image='assets/blog/'+$spec.photo
  $asset=Join-Path $root $image
  if(!(Test-Path -LiteralPath $asset)){Copy-Item -LiteralPath $source -Destination $asset}

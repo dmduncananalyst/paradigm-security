@@ -104,3 +104,10 @@ paradigm-security-exposed-api-key-note.pdf
 # Final local review deliverables; keep out of publication.
 /tools/local-review-20261027.txt
 /tools/local-review-20261027.csv
+/tools/local-corrections-20261027.txt
+/tools/local-corrections-20261027.csv
+
+# Local QA evidence kept outside the published tree.
+/.local-qa/
+/redesign/generated-review-index.json
+/verification/blogs-20261112/browser-verification.json

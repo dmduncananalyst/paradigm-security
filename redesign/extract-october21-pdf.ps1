@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$source='C:/Users/Owner/OneDrive/Desktop/Paradigm_Security_October_21_Blogs_Photo_Assignments_Updated.pdf'
+$source=(Join-Path $env:USERPROFILE 'OneDrive/Desktop/Paradigm_Security_October_21_Blogs_Photo_Assignments_Updated.pdf')
 Add-Type -TypeDefinition @'
 using System;
 using System.IO;
