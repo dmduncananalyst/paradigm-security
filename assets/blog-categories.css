@@ -35,7 +35,7 @@
 @media(min-width:600px){.topics {--above:245px}}
 @media(min-width:768px){.topics {--columns:2}}
 @media(min-width:1200px){.topics {--columns:3;--above:225px}}
-@media(min-width:1600px){.topics {--columns:4}.topic:nth-child(5){grid-column:2}}
+@media(min-width:1600px){.topics {--columns:4}}
 @media(max-height:680px){.topics {--above:225px}}
 @media(max-height:680px) and (max-width:599px){.topics {--above:298px}}
 main .page-action {margin:0 auto;border-top:0;padding-block:0 30px}
@@ -66,4 +66,46 @@ body[data-page='blog.html'] .journal-preview picture img {position:absolute;inse
 }
 @media(max-width:899px){
  body[data-page='blog.html'] .journal-preview:has(picture) .journal-preview-caption {background:linear-gradient(0deg,#100f24e6 0%,#100f24a8 35%,transparent 65%)}
+}
+
+/* Center the final pair among eight topics. */
+@media(min-width:1200px) and (max-width:1599px){
+ .topics:has(>.topic:nth-child(8):last-child)>.topic:nth-child(n+7){position:relative;left:calc(50% + 6px)}
+}
+/* Keep the full width of landscape photos on narrow protection cards.
+   Blend into the same scene under the date and caption. */
+.protection-preview {container-type:inline-size}
+.protection-preview::before {
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(#10152999,#101529e8),var(--scene) center / cover;
+}
+body[data-page='blog.html'] .journal-preview.protection-preview>img {
+ top:clamp(0px,100% - 66.6667cqw,46px);
+ height:auto!important;aspect-ratio:3/2!important;
+ mask-image:linear-gradient(transparent,#000 4%,#000 83%,transparent);
+}
+@media(min-width:1000px),(min-width:525px) and (max-width:599px){
+ body[data-page='blog.html'] .journal-preview.protection-preview>img {
+  top:0;mask-image:none;
+ }
+}
+/* Keep the full width of landscape photos on narrow protection cards.
+   Blend into the same scene under the date and caption. */
+.protection-preview {container-type:inline-size}
+.protection-preview::before {
+ content:"";position:absolute;inset:0;
+ background:var(--scene) center / cover;filter:blur(32px) brightness(.6);transform:scale(1.25);
+}
+body[data-page='blog.html'] .journal-preview.protection-preview>img {
+ top:40px;
+ height:auto!important;aspect-ratio:3/2!important;
+ mask-image:linear-gradient(transparent,#000 4%,#000 83%,transparent);
+}
+@media(min-width:1000px),(min-width:525px) and (max-width:599px){
+ body[data-page='blog.html'] .journal-preview.protection-preview>img {
+  top:0;mask-image:none;
+ }
+ body[data-page='blog.html'] .journal-preview.protection-preview:is([href="private-bodyguard.html"],[href="high-value-asset-protection.html"],[href="secure-transportation.html"])>img {
+  top:38px;mask-image:linear-gradient(transparent,#000 5%);
+ }
 }
