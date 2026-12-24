@@ -109,3 +109,23 @@ body[data-page='blog.html'] .journal-preview.protection-preview>img {
   top:38px;mask-image:linear-gradient(transparent,#000 5%);
  }
 }
+
+body[data-page="blog.html"] main .guard-archive .journal-previews .journal-preview {
+  height: clamp(400px, 31vw, 450px) !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+body[data-page="blog.html"] main .guard-archive .journal-preview :is(img,picture img) {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute;
+  inset: 0;
+  object-fit: cover !important;
+}
+body[data-page="blog.html"] main .guard-archive .journal-preview .journal-preview-caption {
+  position: absolute; inset: 0; display:flex; flex-direction:column; justify-content:flex-end;
+  padding: 18px; background:linear-gradient(transparent 20%,rgba(16,15,36,.94) 87%);
+}
+body[data-page="blog.html"] main .guard-archive .journal-preview h2 {
+  font-size:clamp(18px, 1.65vw, 24px); line-height:1.18; text-wrap:balance;
+}
